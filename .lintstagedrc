@@ -1,5 +1,3 @@
 {
-  "lint-staged": {
-    "*.{astro,ts,tsx}": ["prettier --write --ignore-unknown"]
-  }
+  "*.{astro,ts,tsx}": "prettier --write"
 }
