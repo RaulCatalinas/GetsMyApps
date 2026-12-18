@@ -1,24 +1,29 @@
-// Astro
-import sitemap from '@astrojs/sitemap'
-import solidJs from '@astrojs/solid-js'
-import vercel from '@astrojs/vercel'
+// @ts-check
 import { defineConfig } from 'astro/config'
 
-// Tailwind CSS
+// Plugins
+import babel from '@rolldown/plugin-babel'
 import tailwindcss from '@tailwindcss/vite'
+
+// Integrations
+import react from '@astrojs/react'
+import sitemap from '@astrojs/sitemap'
+import vercel from '@astrojs/vercel'
+import robotsTxt from 'astro-robots-txt'
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://gets-my-apps.vercel.app',
-  integrations: [solidJs(), sitemap()],
-  output: 'server',
-
-  adapter: vercel({
-    webAnalytics: {
-      enabled: true
-    },
-    imageService: false
-  }),
+  vite: {
+    plugins: [
+      tailwindcss({
+        optimize: true
+      }),
+      babel({
+        parallel: true,
+        plugins: ['babel-plugin-react-compiler']
+      })
+    ]
+  },
 
   i18n: {
     defaultLocale: 'en',
@@ -28,7 +33,10 @@ export default defineConfig({
     }
   },
 
-  vite: {
-    plugins: [tailwindcss()]
-  }
+  site: 'https://gets-my-apps.vercel.app',
+  integrations: [sitemap(), robotsTxt(), react()],
+  adapter: vercel({
+    imageService: false
+  }),
+  output: 'server'
 })
