@@ -1,17 +1,52 @@
 ---
-import type { Color } from '@/types/color'
+// Constants
+import { BACKGROUND_COLORS, FOREGROUND_COLORS } from '@/constants/colors'
+
+// Types
+import type { BadgeSize, BadgeVariant } from '@/types/badges'
 
 interface Props {
   label: string
-  backgroundColor: Color
-  foregroundColor: Color
+  variant: BadgeVariant
+  size?: BadgeSize
 }
 
-const { label, backgroundColor, foregroundColor } = Astro.props
+const { label, variant, size = 'md' } = Astro.props
+
+const foregroundColor = FOREGROUND_COLORS[variant]
+const backgroundColor = BACKGROUND_COLORS[variant]
+
+const sizes: Record<BadgeSize, string> = {
+  sm: 'gap-1 px-2 py-0.5 text-[11px]',
+  md: 'gap-1.5 px-2.5 py-1 text-[13px]'
+}
+
+const dotSizes: Record<BadgeSize, string> = {
+  sm: 'size-1.5',
+  md: 'size-1.5'
+}
 ---
 
 <span
-  class={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium bg-[${backgroundColor}] text-[${foregroundColor}]`}
+  style={`
+    --badge-bg-light: ${backgroundColor.light};
+    --badge-bg-dark: ${backgroundColor.dark};
+    --badge-fg-light: ${foregroundColor.light};
+    --badge-fg-dark: ${foregroundColor.dark};
+  `}
+  class:list={[
+    'inline-flex items-center rounded-full font-medium',
+    'bg-(--badge-bg-light) text-(--badge-fg-light)',
+    'dark:bg-(--badge-bg-dark) dark:text-(--badge-fg-dark)',
+    sizes[size]
+  ]}
 >
+  <span
+    class:list={[
+      'shrink-0 rounded-full bg-(--badge-fg-light) dark:bg-(--badge-fg-dark)',
+      dotSizes[size]
+    ]}
+    aria-hidden="true"
+  ></span>
   {label}
 </span>

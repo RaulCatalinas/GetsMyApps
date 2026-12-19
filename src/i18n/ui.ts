@@ -9,7 +9,8 @@ export const ui = {
     'theme.system': 'System',
     'hero.title': 'Useful tools.\nStraightforward.',
     'hero.subtitle':
-      'Simple and practical apps, designed to help you in your day-to-day life.'
+      'Simple and practical apps, designed to help you in your day-to-day life.',
+    'hero.badge': 'APPLICATIONS'
   },
   [Locale.ES]: {
     'header.title': 'Mis aplicaciones',
@@ -19,6 +20,7 @@ export const ui = {
     'theme.system': 'Sistema',
     'hero.title': 'Herramientas útiles.\nSin complicaciones.',
     'hero.subtitle':
-      'Aplicaciones sencillas y prácticas, diseñadas para ayudarte en tu día a día.'
+      'Aplicaciones sencillas y prácticas, diseñadas para ayudarte en tu día a día.',
+    'hero.badge': 'APLICACIONES'
   }
 } as const
