@@ -1,7 +1,8 @@
-//Components
+// Components
 import SegmentedButton from '@/components/buttons/SegmentedButton'
 
 // Types
+import type { Locale } from '@/types/locales'
 import { Theme } from '@/types/themes'
 
 // Utils
@@ -10,8 +11,16 @@ import { isValidTheme } from '@/utils/themes'
 // React
 import { useEffect, useState } from 'react'
 
-export default function ThemeSelector() {
+// i18n
+import { useTranslations } from '@/i18n/utils'
+
+interface Props {
+  currentLocale: Locale
+}
+
+export default function ThemeSelector({ currentLocale }: Props) {
   const [theme, setTheme] = useState<Theme>(Theme.system)
+  const t = useTranslations(currentLocale)
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme')
@@ -35,17 +44,17 @@ export default function ThemeSelector() {
     <SegmentedButton
       segmentedOptions={[
         {
-          label: 'Light',
+          label: t('theme.light'),
           onClick: () => handleThemeChange(Theme.light),
           isSelected: theme === Theme.light
         },
         {
-          label: 'Dark',
+          label: t('theme.dark'),
           onClick: () => handleThemeChange(Theme.dark),
           isSelected: theme === Theme.dark
         },
         {
-          label: 'System',
+          label: t('theme.system'),
           onClick: () => handleThemeChange(Theme.system),
           isSelected: theme === Theme.system
         }
