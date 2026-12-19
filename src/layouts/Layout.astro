@@ -6,9 +6,18 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
-    <title>Astro Basics</title>
+    <title>Gets My Apps</title>
+    <script is:inline>
+      const theme = localStorage.getItem('theme') || 'system'
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+
+      const isDark =
+        theme === 'dark' || (theme === 'system' && mediaQuery.matches)
+
+      document.documentElement.classList.toggle('dark', isDark)
+    </script>
   </head>
-  <body>
+  <body class="bg-[#f6f7fb] dark:bg-[#10111a]">
     <slot />
   </body>
 </html>

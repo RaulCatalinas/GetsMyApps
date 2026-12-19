@@ -1,0 +1,18 @@
+---
+import ThemeSelector from '../selectors/ThemeSelector'
+---
+
+<div class="flex flex-col gap-3 m-3">
+  <div class="flex flex-row items-center justify-between">
+    <p class="font-bold text-xl text-black dark:text-white">My apps</p>
+
+    <div class="flex flex-row items-center justify-between gap-3">
+      <a href="#apps" class="text-black dark:text-white">
+        Apps
+      </a>
+      <ThemeSelector client:idle />
+    </div>
+  </div>
+
+  <hr class="border-[#e6e7f0] dark:border-[#303248]" />
+</div>
