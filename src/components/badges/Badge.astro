@@ -1,0 +1,17 @@
+---
+import type { Color } from '@/types/color'
+
+interface Props {
+  label: string
+  backgroundColor: Color
+  foregroundColor: Color
+}
+
+const { label, backgroundColor, foregroundColor } = Astro.props
+---
+
+<span
+  class={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium bg-[${backgroundColor}] text-[${foregroundColor}]`}
+>
+  {label}
+</span>
