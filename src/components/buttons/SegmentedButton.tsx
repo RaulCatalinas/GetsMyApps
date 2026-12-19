@@ -17,7 +17,7 @@ export default function SegmentedButton({ segmentedOptions }: Props) {
           onClick={onClick}
           aria-pressed={isSelected}
           className={`
-            w-auto rounded-[10px] border px-4 py-2 text-sm font-medium
+            w-auto rounded-[10px] border px-1 py-1 text-sm font-medium
             transition-colors duration-150 border-transparent
             ${
               isSelected
