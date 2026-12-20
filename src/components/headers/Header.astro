@@ -1,5 +1,6 @@
 ---
 // Components
+import HeaderLogo from '@/components/logos/HeaderLogo.astro'
 import LanguageSelector from '@/components/selectors/LanguageSelector'
 import ThemeSelector from '@/components/selectors/ThemeSelector'
 
@@ -16,12 +17,12 @@ const t = useTranslations(currentLocale)
 
 <header>
   <div class="flex flex-col gap-3 m-3">
-    <div class="flex flex-row items-center justify-between">
-      <p class="text-lg text-black dark:text-white font-bold">
-        {t('header.title')}
-      </p>
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      {/* Row 1 on mobile: logo */}
+      <HeaderLogo />
 
-      <div class="flex flex-row items-center justify-between gap-3">
+      {/* Row 2 on mobile: links and selectors */}
+      <div class="flex flex-row items-center justify-between sm:justify-end gap-3">
         <a href="#apps" class="text-black dark:text-white">
           {t('header.apps')}
         </a>
