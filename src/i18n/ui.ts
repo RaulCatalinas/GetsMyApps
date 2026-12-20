@@ -10,7 +10,17 @@ export const ui = {
     'hero.title': 'Useful tools.\nStraightforward.',
     'hero.subtitle':
       'Simple and practical apps, designed to help you in your day-to-day life.',
-    'hero.badge': 'APPLICATIONS'
+    'hero.badge': 'APPLICATIONS',
+    'projects.inDevelopment': 'In development',
+    'projects.available': 'Available',
+    'projects.availableFor': 'Available for:',
+    'projects.loading': 'Loading apps...',
+    'projects.downloadText': 'Download',
+    'projects.downloadIconAtlText': 'Download icon',
+    'projects.dropdownSelectOsTitle': 'Select operating system',
+    'projectsSection.exploreApps': 'Explore the apps',
+    'projectsSection.exploreAppsSubtitle':
+      'Discover the apps that are currently available and those coming soon.'
   },
   [Locale.ES]: {
     'header.title': 'Mis aplicaciones',
@@ -21,6 +31,16 @@ export const ui = {
     'hero.title': 'Herramientas útiles.\nSin complicaciones.',
     'hero.subtitle':
       'Aplicaciones sencillas y prácticas, diseñadas para ayudarte en tu día a día.',
-    'hero.badge': 'APLICACIONES'
+    'hero.badge': 'APLICACIONES',
+    'projects.inDevelopment': 'En desarrollo',
+    'projects.available': 'Disponible',
+    'projects.availableFor': 'Disponible para:',
+    'projects.loading': 'Cargando apps...',
+    'featureProjects.downloadText': 'Descargar',
+    'featureProjects.downloadIconAtlText': 'Icono de descarga',
+    'featureProjects.dropdownSelectOsTitle': 'Selecciona sistema operativo',
+    'projectsSection.exploreApps': 'Explora las aplicaciones',
+    'projectsSection.exploreAppsSubtitle':
+      'Descubre las aplicaciones disponibles y las que están por llegar.'
   }
 } as const

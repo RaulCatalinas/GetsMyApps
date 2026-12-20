@@ -1,13 +1,23 @@
 ---
 // Components
 import Header from '@/components/headers/Header.astro'
+import ProjectsHeader from '@/components/headers/ProjectsHeader.astro'
 import HeroSection from '@/components/sections/HeroSection.astro'
+import ProjectsCount from '@/components/sections/ProjectsCount.astro'
+import ProjectsCountFallback from '@/components/sections/ProjectsCountFallback.astro'
+import ProjectsFallback from '@/components/sections/ProjectsFallback.astro'
+import ProjectsSection from '@/components/sections/ProjectsSection.astro'
 
 // Layouts
 import Layout from '@/layouts/Layout.astro'
 
 // CSS
 import '@/styles/global.css'
+
+// i18n
+import { getLocale } from '@/i18n/utils'
+
+const currentLocale = getLocale(Astro.currentLocale)
 
 export const prerender = true
 ---
@@ -18,4 +28,20 @@ export const prerender = true
   </header>
 
   <HeroSection />
+
+  <main>
+    <section id="apps" class="w-full max-w-5xl mx-auto px-4 pb-16">
+      <ProjectsHeader {currentLocale}>
+        <Fragment slot="count">
+          <ProjectsCount {currentLocale} server:defer>
+            <ProjectsCountFallback slot="fallback" {currentLocale} />
+          </ProjectsCount>
+        </Fragment>
+      </ProjectsHeader>
+
+      <ProjectsSection {currentLocale} server:defer>
+        <ProjectsFallback slot="fallback" {currentLocale} />
+      </ProjectsSection>
+    </section>
+  </main>
 </Layout>

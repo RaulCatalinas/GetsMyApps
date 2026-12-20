@@ -1,0 +1,80 @@
+---
+// Components
+import Badge from '@/components/badges/Badge.astro'
+import DownloadButton from '@/components/buttons/DownloadButton'
+import RenderOs from '@/components/renders/RenderOs.astro'
+
+// Types
+import type { Locale } from '@/types/locales'
+import type { Project } from '@/types/projects'
+
+// i18n
+import { useTranslations } from '@/i18n/utils'
+
+// Astro
+import { Image } from 'astro:assets'
+
+interface Props {
+  index: number
+  project: Project
+  currentLocale: Locale
+}
+
+const { index, project, currentLocale } = Astro.props
+
+const t = useTranslations(currentLocale)
+const loading = index === 0 ? 'eager' : 'lazy'
+---
+
+<article
+  class:list={[
+    'flex flex-col sm:flex-row items-center gap-6 bg-white transition-colors',
+    'dark:bg-[#191b29] rounded-xl',
+    project.logoURL ? 'p-8' : 'p-6'
+  ]}
+>
+  {project.logoURL && (
+    <Image
+      src={project.logoURL}
+      alt={`${project.name} logo`}
+      width={125}
+      height={125}
+      {loading}
+      class="shrink-0 rounded-2xl"
+      decoding="async"
+    />
+  )}
+
+  <div class="flex flex-col items-start text-left flex-1 min-w-0">
+    <div class="flex flex-row flex-wrap items-center gap-3 mb-3">
+      <h3 class="text-2xl font-semibold">{project.name}</h3>
+      <Badge
+        label={t(
+          project.inDevelopment
+            ? 'projects.inDevelopment'
+            : 'projects.available'
+        )}
+        variant={project.inDevelopment ? 'warning' : 'green'}
+        size="sm"
+      />
+    </div>
+
+    <p class="text-neutral-800 dark:text-gray-400 mb-4 leading-relaxed transition-colors text-pretty whitespace-pre-line">
+      {project.descriptions[currentLocale]}
+    </p>
+
+    <RenderOs
+      platforms={project.platforms}
+      loadingImageStrategy={loading}
+      {currentLocale}
+    />
+  </div>
+
+  <DownloadButton
+    platforms={project.platforms}
+    inDevelopment={project.inDevelopment}
+    loadingImageStrategy={loading}
+    {currentLocale}
+    client:visible
+  />
+</article>

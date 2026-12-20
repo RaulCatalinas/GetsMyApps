@@ -9,9 +9,10 @@ interface Props {
   label: string
   variant: BadgeVariant
   size?: BadgeSize
+  showDot?: boolean
 }
 
-const { label, variant, size = 'md' } = Astro.props
+const { label, variant, size = 'md', showDot = true } = Astro.props
 
 const foregroundColor = FOREGROUND_COLORS[variant]
 const backgroundColor = BACKGROUND_COLORS[variant]
@@ -41,12 +42,14 @@ const dotSizes: Record<BadgeSize, string> = {
     sizes[size]
   ]}
 >
-  <span
-    class:list={[
-      'shrink-0 rounded-full bg-(--badge-fg-light) dark:bg-(--badge-fg-dark)',
-      dotSizes[size]
-    ]}
-    aria-hidden="true"
-  ></span>
+  {showDot && (
+    <span
+      class:list={[
+        'shrink-0 rounded-full bg-(--badge-fg-light) dark:bg-(--badge-fg-dark)',
+        dotSizes[size]
+      ]}
+      aria-hidden="true"
+    ></span>
+  )}
   {label}
 </span>
