@@ -8,7 +8,10 @@ dist/
 node_modules/
 
 # logs
-*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
 # environment variables
 .env
@@ -16,5 +19,6 @@ node_modules/
 
 # macOS-specific files
 .DS_Store
-.vercel
-.env*.local
+
+# jetbrains setting folder
+.idea/

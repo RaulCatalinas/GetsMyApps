@@ -1,13 +1,36 @@
 ---
-import ShareButton from '../buttons/ShareButton.astro'
-import Contact from '../contact/Contact.astro'
-import DropdownLanguage from '../dropdowns/DropdownLanguage.astro'
+// Components
+import HeaderLogo from '@/components/logos/HeaderLogo.astro'
+import LanguageSelector from '@/components/selectors/LanguageSelector'
+import ThemeSelector from '@/components/selectors/ThemeSelector'
+
+// i18n
+import { getLocale, useTranslations } from '@/i18n/utils'
+
+const currentLocale = getLocale(Astro.currentLocale)
+const currentPath = Astro.url.pathname
+  .replace(/^\/es(?=\/|$)/, '')
+  .replace(/^\/|\/$/g, '')
+
+const t = useTranslations(currentLocale)
 ---
 
-<header
-  class="p-2 m-3 bg-green-700 flex flex-row items-center justify-center gap-4"
->
-  <Contact />
-  <DropdownLanguage />
-  <ShareButton />
+<header>
+  <div class="flex flex-col gap-3 m-3">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      {/* Row 1 on mobile: logo */}
+      <HeaderLogo />
+
+      {/* Row 2 on mobile: links and selectors */}
+      <div class="flex flex-row items-center justify-between sm:justify-end gap-3">
+        <a href="#apps" class="text-black dark:text-white">
+          {t('header.apps')}
+        </a>
+        <LanguageSelector {currentLocale} {currentPath} client:load />
+        <ThemeSelector {currentLocale} client:load />
+      </div>
+    </div>
+
+    <hr class="border-[#e6e7f0] dark:border-[#303248]" />
+  </div>
 </header>

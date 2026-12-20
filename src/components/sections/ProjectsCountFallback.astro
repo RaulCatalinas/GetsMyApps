@@ -1,0 +1,24 @@
+---
+// Components
+import Badge from '@/components/badges/Badge.astro'
+
+// i18n
+import { useTranslations } from '@/i18n/utils'
+
+// Types
+import type { Locale } from '@/types/locales'
+
+interface Props {
+  currentLocale: Locale
+}
+
+const { currentLocale } = Astro.props
+const t = useTranslations(currentLocale)
+---
+
+<Badge
+  label={`… ${t('header.apps').toLocaleLowerCase()}`}
+  variant="purple"
+  showDot={false}
+  size="sm"
+/>

@@ -1,0 +1,29 @@
+---
+// Components
+
+// i18n
+import { useTranslations } from '@/i18n/utils'
+
+// Types
+import type { Locale } from '@/types/locales'
+
+interface Props {
+  currentLocale: Locale
+}
+
+const { currentLocale } = Astro.props
+const t = useTranslations(currentLocale)
+---
+
+<div class="flex flex-row items-end justify-between gap-4 mb-6">
+  <div class="flex flex-col gap-1 items-start">
+    <h2 class="text-black dark:text-white text-xl font-semibold text-balance">
+      {t('projectsSection.exploreApps')}
+    </h2>
+    <p class="text-gray-600 dark:text-gray-400 text-sm text-pretty">
+      {t('projectsSection.exploreAppsSubtitle')}
+    </p>
+  </div>
+
+  <slot name="count" />
+</div>

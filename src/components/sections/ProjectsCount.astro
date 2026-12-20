@@ -1,0 +1,27 @@
+---
+// Components
+import Badge from '@/components/badges/Badge.astro'
+
+// API
+import { useTranslations } from '@/i18n/utils'
+import { GET } from '@/pages/api/get-apps'
+import type { Locale } from '@/types/locales'
+import type { Project } from '@/types/projects'
+
+interface Props {
+  currentLocale: Locale
+}
+
+const { currentLocale } = Astro.props
+const t = useTranslations(currentLocale)
+
+const res = await GET(Astro)
+const projects: Project[] = await res.json()
+---
+
+<Badge
+  label={`${projects.length} ${t('header.apps').toLocaleLowerCase()}`}
+  variant="purple"
+  showDot={false}
+  size="sm"
+/>

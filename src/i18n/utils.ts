@@ -1,28 +1,17 @@
-// JSON
-import enJson from './json/en.json'
-import esJson from './json/es.json'
-
-// Validations
-import { isValidLanguage } from '@/validations/is-valid-language'
-
 // Types
-import type { Language } from '@/types/language'
+import { Locale } from '@/types/locales'
 
-// Constants
-import { DEFAULT_LANGUAGE, SPANISH_CODE } from '@/constants/i18n'
+// UI
+import { ui } from './ui'
 
-export function getLangFromUrl(url: URL): Language {
-  const { pathname } = url
-
-  const [, lang] = pathname.split('/')
-
-  if (!isValidLanguage(lang)) return DEFAULT_LANGUAGE
-
-  return lang
+export function useTranslations(locale: Locale) {
+  return function t(key: keyof (typeof ui)[Locale.EN]) {
+    return ui[locale][key]
+  }
 }
 
-export function getJson(lang: Language) {
-  if (lang === SPANISH_CODE) return esJson
-
-  return enJson
+export function getLocale(locale?: string): Locale {
+  return Object.values(Locale).includes(locale as Locale)
+    ? (locale as Locale)
+    : Locale.EN
 }

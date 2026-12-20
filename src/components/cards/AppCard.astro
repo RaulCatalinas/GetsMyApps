@@ -1,102 +1,80 @@
 ---
 // Components
-import DownloadButton from '../buttons/DownloadButton'
-import RenderAppLogo from '../renders/RenderAppLogo.astro'
-import RenderDevelopmentStatus from '../renders/RenderDevelopmentStatus.astro'
-import RenderOS from '../renders/RenderOS.astro'
-import RenderSocialNetwork from '../renders/RenderSocialNetwork.astro'
+import Badge from '@/components/badges/Badge.astro'
+import DownloadButton from '@/components/buttons/DownloadButton'
+import RenderOs from '@/components/renders/RenderOs.astro'
 
 // Types
-import type { JsonDescriptions } from '@/types/json'
+import type { Locale } from '@/types/locales'
+import type { Project } from '@/types/projects'
 
 // i18n
-import { getJson, getLangFromUrl } from '@/i18n/utils'
+import { useTranslations } from '@/i18n/utils'
 
-// Services
-import { getRepoUrl } from '@/services/get-repo-url'
-
-// Utils
-import { getLoadingStrategy } from '@/utils/loading'
+// Astro
+import { Image } from 'astro:assets'
 
 interface Props {
-  alternativeText: string
-  descriptions: JsonDescriptions
-  githubRepoName: string
-  logoURL: string
-  name: string
-  osArray: string[]
-  i18nURL: URL
-  inDevelopment: boolean
   index: number
+  project: Project
+  currentLocale: Locale
 }
 
-const {
-  alternativeText,
-  descriptions,
-  githubRepoName,
-  logoURL,
-  name,
-  osArray,
-  i18nURL,
-  inDevelopment,
-  index
-} = Astro.props
+const { index, project, currentLocale } = Astro.props
 
-const userAgent = Astro.request.headers.get('user-agent') ?? ''
-
-const loadingStrategy = getLoadingStrategy({
-  userAgent,
-  index
-})
-
-const lang = getLangFromUrl(i18nURL)
-
-const { socialNetworks, labels } = getJson(lang)
-
-const repoUrl = await getRepoUrl(githubRepoName)
+const t = useTranslations(currentLocale)
+const loading = index === 0 ? 'eager' : 'lazy'
 ---
 
 <article
-  class="bg-white
-    rounded-lg
-    shadow-md
-    m-1.5
-    p-6
-    lg:w-auto
-    md:w-[calc(100%-3rem)]
-    max-sm:w-[calc(100%-4rem)]"
+  class:list={[
+    'flex flex-col sm:flex-row items-center gap-6 bg-white transition-colors',
+    'dark:bg-[#191b29] rounded-xl',
+    project.logoURL ? 'p-8' : 'p-6'
+  ]}
 >
-  <h1 class="text-xl font-semibold text-center text-balance mb-3">
-    {name}
-  </h1>
+  {project.logoURL && (
+    <Image
+      src={project.logoURL}
+      alt={`${project.name} logo`}
+      width={125}
+      height={125}
+      {loading}
+      class="shrink-0 rounded-2xl"
+      decoding="async"
+    />
+  )}
 
-  <div class="mb-3">
-    <RenderDevelopmentStatus {i18nURL} {inDevelopment} />
-  </div>
-
-  <p class="text-center text-pretty mb-3">{descriptions[lang]}</p>
-
-  <div class="mb-3">
-    <RenderOS {osArray} {i18nURL} {inDevelopment} />
-  </div>
-
-  <div class="mb-3">
-    <RenderAppLogo {logoURL} {alternativeText} {index} />
-  </div>
-
-  <div class="flex flex-row items-center justify-center pt-2 gap-4">
-    <div class="flex flex-col items-center justify-center">
-      <p class="text-center text-pretty text-sm mb-1">
-        {labels.buttons['source-code']}
-      </p>
-      <RenderSocialNetwork
-        href={repoUrl}
-        imageURL="/social-networks/source-code.svg"
-        altText={socialNetworks.altText['source-code']}
-        loading={loadingStrategy}
+  <div class="flex flex-col items-start text-left flex-1 min-w-0">
+    <div class="flex flex-row flex-wrap items-center gap-3 mb-3">
+      <h3 class="text-2xl font-semibold">{project.name}</h3>
+      <Badge
+        label={t(
+          project.inDevelopment
+            ? 'projects.inDevelopment'
+            : 'projects.available'
+        )}
+        variant={project.inDevelopment ? 'warning' : 'green'}
+        size="sm"
       />
     </div>
 
-    <DownloadButton {githubRepoName} {lang} {inDevelopment} client:load />
+    <p class="text-neutral-800 dark:text-gray-400 mb-4 leading-relaxed transition-colors text-pretty whitespace-pre-line">
+      {project.descriptions[currentLocale]}
+    </p>
+
+    <RenderOs
+      platforms={project.platforms}
+      loadingImageStrategy={loading}
+      {currentLocale}
+    />
   </div>
+
+  <DownloadButton
+    platforms={project.platforms}
+    inDevelopment={project.inDevelopment}
+    loadingImageStrategy={loading}
+    {currentLocale}
+    client:visible
+  />
 </article>

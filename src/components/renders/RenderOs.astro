@@ -1,0 +1,53 @@
+---
+// i18n
+import { useTranslations } from '@/i18n/utils'
+
+//Types
+import type { Locale } from '@/types/locales'
+import type { Platform } from '@/types/projects'
+
+// Astro
+import { Image } from 'astro:assets'
+
+interface Props {
+  platforms: Platform[]
+  currentLocale: Locale
+  loadingImageStrategy: 'lazy' | 'eager'
+}
+
+const { platforms, currentLocale, loadingImageStrategy } = Astro.props
+
+const t = useTranslations(currentLocale)
+---
+
+<div class="flex flex-row flex-wrap gap-4 items-center justify-start">
+  <p
+    class={`
+      text-black dark:text-white
+      ${platforms.length < 3 ? 'text-sm' : 'text-base'}
+    `}
+  >
+    {t('projects.availableFor')}
+  </p>
+
+  <div class="flex flex-row flex-wrap gap-3 sm:gap-4 items-center">
+    {platforms.map(({ os, icon }) => {
+      const name = os.toLowerCase()
+
+      return (
+        <Image
+          src={icon}
+          alt={os}
+          loading={loadingImageStrategy}
+          decoding="async"
+          width={32}
+          height={32}
+          class={`
+              ${name === 'macos' ? 'invert dark:invert-0' : ''}
+              ${name === 'ios' ? 'invert-0 dark:invert' : ''}
+            `}
+        />
+      )
+    })}
+  </div>
+</div>

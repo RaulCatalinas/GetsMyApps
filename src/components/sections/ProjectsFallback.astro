@@ -1,0 +1,44 @@
+---
+// Types
+import type { Locale } from '@/types/locales'
+
+// i18n
+import { useTranslations } from '@/i18n/utils'
+
+interface Props {
+  currentLocale: Locale
+}
+
+const { currentLocale } = Astro.props
+
+const t = useTranslations(currentLocale)
+---
+
+<div role="status" aria-busy="true" class="flex flex-col gap-6 lg:gap-8 w-full">
+  <span class="sr-only">{t('projects.loading')}</span>
+
+  {Array.from({ length: 2 }).map(() => (
+    <div
+      aria-hidden="true"
+      class="flex flex-col sm:flex-row items-center gap-6 p-8 rounded-xl bg-white dark:bg-[#191b29] animate-pulse motion-reduce:animate-none"
+    >
+      {/* Logo: same size as in AppCard (125px) */}
+      <div class="size-31.25 shrink-0 rounded-2xl bg-neutral-200 dark:bg-neutral-700/60" />
+
+      {/* Text column: title 32px + mb-3, description 52px + mb-4, platforms 32px */}
+      <div class="flex flex-col items-start flex-1 w-full min-w-0">
+        <div class="h-8 w-48 mb-3 rounded bg-neutral-200 dark:bg-neutral-700/60" />
+
+        <div class="flex flex-col justify-center gap-2 h-13 w-full mb-4">
+          <div class="h-4 w-full rounded bg-neutral-200 dark:bg-neutral-700/60" />
+          <div class="h-4 w-2/3 rounded bg-neutral-200 dark:bg-neutral-700/60" />
+        </div>
+
+        <div class="h-8 w-40 rounded bg-neutral-200 dark:bg-neutral-700/60" />
+      </div>
+
+      {/* Button: py-2.5 + 24px line + border = 46px */}
+      <div class="h-11.5 w-36 shrink-0 rounded-xl bg-neutral-200 dark:bg-neutral-700/60" />
+    </div>
+  ))}
+</div>
