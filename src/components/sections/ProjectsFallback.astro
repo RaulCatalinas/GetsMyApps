@@ -1,6 +1,4 @@
 ---
-// Layouts
-
 // Types
 import type { Locale } from '@/types/locales'
 
@@ -16,47 +14,31 @@ const { currentLocale } = Astro.props
 const t = useTranslations(currentLocale)
 ---
 
-<section id="projects">
-  <div
-    role="status"
-    aria-busy="true"
-    class="relative grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 w-full max-w-5xl mx-auto"
-  >
-    {/* Absolutely positioned so it doesn't add height to the fallback */}
-    <p class="absolute inset-x-0 -top-9 text-center text-sm text-black dark:text-white">
-      {t('projects.loading')}
-    </p>
+<div role="status" aria-busy="true" class="flex flex-col gap-6 lg:gap-8 w-full">
+  <span class="sr-only">{t('projects.loading')}</span>
 
-    {Array.from({ length: 2 }).map(() => (
-      <div
-        aria-hidden="true"
-        class="flex flex-col items-center bg-neutral-300 dark:bg-neutral-800 rounded-xl p-8 animate-pulse motion-reduce:animate-none"
-      >
-        {/* Logo: 125px + mb-6 */}
-        <div class="size-31.25 rounded-lg bg-neutral-400/60 dark:bg-neutral-700 mb-6" />
+  {Array.from({ length: 2 }).map(() => (
+    <div
+      aria-hidden="true"
+      class="flex flex-col sm:flex-row items-center gap-6 p-8 rounded-xl bg-white dark:bg-[#191b29] animate-pulse motion-reduce:animate-none"
+    >
+      {/* Logo: same size as in AppCard (125px) */}
+      <div class="size-31.25 shrink-0 rounded-2xl bg-neutral-200 dark:bg-neutral-700/60" />
 
-        {/* Title: text-2xl (32px line height) + mb-3 */}
-        <div class="h-8 w-40 rounded bg-neutral-400/60 dark:bg-neutral-700 mb-3" />
+      {/* Text column: title 32px + mb-3, description 52px + mb-4, platforms 32px */}
+      <div class="flex flex-col items-start flex-1 w-full min-w-0">
+        <div class="h-8 w-48 mb-3 rounded bg-neutral-200 dark:bg-neutral-700/60" />
 
-        {/* Description: 3 lines of 26px + mb-6 (space only, no background) */}
-        <div class="w-full mb-6">
-          <div class="h-6.5 w-full" />
-          <div class="h-6.5 w-full" />
-          <div class="h-6.5 w-2/3" />
+        <div class="flex flex-col justify-center gap-2 h-13 w-full mb-4">
+          <div class="h-4 w-full rounded bg-neutral-200 dark:bg-neutral-700/60" />
+          <div class="h-4 w-2/3 rounded bg-neutral-200 dark:bg-neutral-700/60" />
         </div>
 
-        {/* Technology labels + mb-6 */}
-        <div class="h-9 w-3/4 rounded-full bg-neutral-400/60 dark:bg-neutral-700 mb-6" />
-
-        {/* OS list (space only, no background) */}
-        <div class="h-24 w-1/2" />
-
-        {/* Action buttons */}
-        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto px-4 sm:px-0">
-          <div class="h-11.5 w-full sm:w-36 rounded-md bg-neutral-400/60 dark:bg-neutral-700" />
-          <div class="h-11.5 w-full sm:w-36 rounded-md bg-neutral-400/60 dark:bg-neutral-700" />
-        </div>
+        <div class="h-8 w-40 rounded bg-neutral-200 dark:bg-neutral-700/60" />
       </div>
-    ))}
-  </div>
-</section>
+
+      {/* Button: py-2.5 + 24px line + border = 46px */}
+      <div class="h-11.5 w-36 shrink-0 rounded-xl bg-neutral-200 dark:bg-neutral-700/60" />
+    </div>
+  ))}
+</div>
