@@ -14,20 +14,22 @@ const currentPath = Astro.url.pathname
 const t = useTranslations(currentLocale)
 ---
 
-<div class="flex flex-col gap-3 m-3">
-  <div class="flex flex-row items-center justify-between">
-    <p class="text-lg text-black dark:text-white font-bold">
-      {t('header.title')}
-    </p>
+<header>
+  <div class="flex flex-col gap-3 m-3">
+    <div class="flex flex-row items-center justify-between">
+      <p class="text-lg text-black dark:text-white font-bold">
+        {t('header.title')}
+      </p>
 
-    <div class="flex flex-row items-center justify-between gap-3">
-      <a href="#apps" class="text-black dark:text-white">
-        {t('header.apps')}
-      </a>
-      <LanguageSelector {currentLocale} {currentPath} client:load />
-      <ThemeSelector {currentLocale} client:load />
+      <div class="flex flex-row items-center justify-between gap-3">
+        <a href="#apps" class="text-black dark:text-white">
+          {t('header.apps')}
+        </a>
+        <LanguageSelector {currentLocale} {currentPath} client:load />
+        <ThemeSelector {currentLocale} client:load />
+      </div>
     </div>
-  </div>
 
-  <hr class="border-[#e6e7f0] dark:border-[#303248]" />
-</div>
+    <hr class="border-[#e6e7f0] dark:border-[#303248]" />
+  </div>
+</header>
