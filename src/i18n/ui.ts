@@ -20,7 +20,8 @@ export const ui = {
     'projects.dropdownSelectOsTitle': 'Select operating system',
     'projectsSection.exploreApps': 'Explore the apps',
     'projectsSection.exploreAppsSubtitle':
-      'Discover the apps that are currently available and those coming soon.'
+      'Discover the apps that are currently available and those coming soon.',
+    'links.email': 'Get in touch'
   },
   [Locale.ES]: {
     'header.title': 'Mis aplicaciones',
@@ -41,6 +42,7 @@ export const ui = {
     'featureProjects.dropdownSelectOsTitle': 'Selecciona sistema operativo',
     'projectsSection.exploreApps': 'Explora las aplicaciones',
     'projectsSection.exploreAppsSubtitle':
-      'Descubre las aplicaciones disponibles y las que están por llegar.'
+      'Descubre las aplicaciones disponibles y las que están por llegar.',
+    'links.email': 'Contáctame'
   }
 } as const
