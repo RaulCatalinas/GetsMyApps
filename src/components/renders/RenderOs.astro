@@ -20,12 +20,12 @@ const { platforms, currentLocale, loadingImageStrategy } = Astro.props
 const t = useTranslations(currentLocale)
 ---
 
-<div class="flex flex-row flex-wrap gap-4 items-center justify-start">
+<div class="flex flex-row flex-wrap gap-4 items-center justify-center md:justify-start">
   <p
-    class={`
-      text-black dark:text-white
-      ${platforms.length < 3 ? 'text-sm' : 'text-base'}
-    `}
+    class:list={[
+      'text-black dark:text-white',
+      platforms.length < 3 ? 'text-sm' : 'text-base'
+    ]}
   >
     {t('projects.availableFor')}
   </p>
@@ -42,10 +42,10 @@ const t = useTranslations(currentLocale)
           decoding="async"
           width={32}
           height={32}
-          class={`
-              ${name === 'macos' ? 'invert dark:invert-0' : ''}
-              ${name === 'ios' ? 'invert-0 dark:invert' : ''}
-            `}
+          class:list={[
+            name === 'macos' ? 'invert dark:invert-0' : '',
+            name === 'ios' ? 'invert-0 dark:invert' : ''
+          ]}
         />
       )
     })}
