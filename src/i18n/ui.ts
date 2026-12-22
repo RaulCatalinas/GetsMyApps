@@ -18,7 +18,10 @@ const en = {
   'projects.dropdownSelectOsTitle': 'Select operating system',
   'projectsSection.exploreApps': 'Explore my apps',
   'projectsSection.exploreAppsSubtitle': 'Available now and coming soon.',
-  'links.email': 'Get in touch'
+  'links.email': 'Get in touch',
+  'seo.title': 'GetsMyApps',
+  'seo.description':
+    'Discover and download applications developed by Raúl Catalinas. Find useful tools designed to make everyday life easier.'
 } as const
 
 const es: Record<keyof typeof en, string> = {
@@ -39,7 +42,10 @@ const es: Record<keyof typeof en, string> = {
   'projects.dropdownSelectOsTitle': 'Selecciona sistema operativo',
   'projectsSection.exploreApps': 'Explora mis aplicaciones',
   'projectsSection.exploreAppsSubtitle': 'Disponibles ahora y próximamente.',
-  'links.email': 'Contáctame'
+  'links.email': 'Contáctame',
+  'seo.title': 'GetsMyApps',
+  'seo.description':
+    'Descubre y descarga las aplicaciones desarrolladas por Raúl Catalinas. Encuentra herramientas útiles diseñadas para facilitarte el día a día.'
 } as const
 
 export const ui = {

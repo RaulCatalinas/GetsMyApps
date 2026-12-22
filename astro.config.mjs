@@ -34,7 +34,13 @@ export default defineConfig({
   },
 
   site: 'https://gets-my-apps.vercel.app',
-  integrations: [sitemap(), robotsTxt(), react()],
+  integrations: [
+    sitemap({
+      i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } }
+    }),
+    robotsTxt(),
+    react()
+  ],
   adapter: vercel({
     imageService: false
   }),
