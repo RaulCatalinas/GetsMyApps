@@ -1,10 +1,55 @@
+---
+import { getLocale, useTranslations } from '@/i18n/utils'
+import { SEO } from 'astro-seo'
+
+const currentLocale = getLocale(Astro.currentLocale)
+const t = useTranslations(currentLocale)
+
+const site = Astro.site!
+const paths = { en: '/', es: '/es/' } as const
+const ogLocales = { en: 'en_US', es: 'es_ES' } as const
+const otherLocale = currentLocale === 'en' ? 'es' : 'en'
+
+const ogImages = {
+  en: '/og-image-en.png',
+  es: '/og-image-es.png'
+} as const
+
+const canonicalURL = new URL(paths[currentLocale], site).href
+const ogImageURL = new URL(ogImages[currentLocale], site).href
+---
+
 <!doctype html>
 <html class="m-0 size-full" lang={Astro.currentLocale ?? 'en'}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Gets My Apps</title>
+    <SEO
+      title={t('seo.title')}
+      description={t('seo.description')}
+      canonical={canonicalURL}
+      openGraph={{
+        basic: {
+          title: t('seo.title'),
+          type: 'website',
+          image: ogImageURL,
+          url: canonicalURL
+        },
+        optional: {
+          description: t('seo.description'),
+          locale: ogLocales[currentLocale],
+          localeAlternate: [ogLocales[otherLocale]],
+          siteName: 'Gets My Apps'
+        }
+      }}
+      twitter={{ card: 'summary_large_image' }}
+      languageAlternates={[
+        { href: new URL(paths.en, site).href, hrefLang: 'en' },
+        { href: new URL(paths.es, site).href, hrefLang: 'es' },
+        { href: new URL(paths.en, site).href, hrefLang: 'x-default' }
+      ]}
+    />
     <script is:inline>
       try {
         const theme = localStorage.getItem('theme') || 'system'

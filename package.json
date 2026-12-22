@@ -1,5 +1,5 @@
 {
-  "name": "majestic-phase",
+  "name": "gets-my-apps",
   "type": "module",
   "version": "1.0.0",
   "engines": {
@@ -24,6 +24,7 @@
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.5.2",
     "astro-robots-txt": "1.0.0",
+    "astro-seo": "1.2.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwindcss": "4.3.5"
